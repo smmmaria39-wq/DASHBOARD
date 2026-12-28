@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243b">
+
+    <title>Candidates | Trading Brain</title>
+
+    <link rel="icon" href="assets/images/logo.svg">
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <script type="module" src="assets/js/app.js"></script>
+</head>
+
+<body data-page="candidates">
+
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="index.html">
+            <img src="assets/images/logo.svg" alt="Trading Brain logo">
+            <span>TRADING BRAIN</span>
+        </a>
+
+        <nav id="navigation" aria-label="Main navigation">
+
+            <a class="nav-link" href="index.html">
+                <span class="nav-icon">⌂</span>
+                <span class="nav-label">Overview</span>
+            </a>
+
+            <a class="nav-link active" href="candidates.html" aria-current="page">
+                <span class="nav-icon">◈</span>
+                <span class="nav-label">Candidates</span>
+            </a>
+
+            <a class="nav-link" href="positions.html">
+                <span class="nav-icon">▤</span>
+                <span class="nav-label">Virtual Positions</span>
+            </a>
+
+            <a class="nav-link" href="analytics.html">
+                <span class="nav-icon">▥</span>
+                <span class="nav-label">Analytics</span>
+            </a>
+
+            <a class="nav-link" href="activity.html">
+                <span class="nav-icon">◷</span>
+                <span class="nav-label">Activity</span>
+            </a>
+
+            <a class="nav-link" href="settings.html">
+                <span class="nav-icon">⚙</span>
+                <span class="nav-label">Settings</span>
+            </a>
+
+        </nav>
+
+        <small>● PAPER ENVIRONMENT</small>
+
+    </aside>
+
+    <div class="main">
+
+        <header id="topbar"></header>
+
+        <main>
+
+            <div class="page-title">
+
+                <div>
+                    <small>TRADING BRAIN / CANDIDATES</small>
+
+                    <h1>Candidates</h1>
+
+                    <p>
+                        Review M5 and M15 analysis decisions,
+                        confirmation results and recorded evidence.
+                    </p>
+                </div>
+
+                <b class="paper-tag">PAPER MODE</b>
+
+            </div>
+
+            <section class="filters">
+
+                <label for="symbol">
+                    Symbol
+
+                    <select id="symbol">
+                        <option value="all">All symbols</option>
+                        <option value="EURUSD">EURUSD</option>
+                        <option value="GBPUSD">GBPUSD</option>
+                        <option value="XAUUSD">XAUUSD</option>
+                    </select>
+                </label>
+
+                <button id="refresh" class="btn" type="button">
+                    Refresh
+                </button>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>Analysis decisions</h2>
+
+                <div id="table">
+                    Loading analysis decisions…
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div id="toast-region" aria-live="polite"></div>
+
+</body>
+</html>

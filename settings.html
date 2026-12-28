@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243b">
+
+    <title>System Controls | Trading Brain</title>
+
+    <link rel="icon" href="assets/images/logo.svg">
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <script type="module" src="assets/js/app.js"></script>
+</head>
+
+<body data-page="settings">
+
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="index.html">
+            <img src="assets/images/logo.svg" alt="Trading Brain logo">
+            <span>TRADING BRAIN</span>
+        </a>
+
+        <nav id="navigation" aria-label="Main navigation">
+
+            <a class="nav-link" href="index.html">
+                <span class="nav-icon">⌂</span>
+                <span class="nav-label">Overview</span>
+            </a>
+
+            <a class="nav-link" href="candidates.html">
+                <span class="nav-icon">◈</span>
+                <span class="nav-label">Candidates</span>
+            </a>
+
+            <a class="nav-link" href="positions.html">
+                <span class="nav-icon">▤</span>
+                <span class="nav-label">Virtual Positions</span>
+            </a>
+
+            <a class="nav-link" href="analytics.html">
+                <span class="nav-icon">▥</span>
+                <span class="nav-label">Analytics</span>
+            </a>
+
+            <a class="nav-link" href="activity.html">
+                <span class="nav-icon">◷</span>
+                <span class="nav-label">Activity</span>
+            </a>
+
+            <a class="nav-link active" href="settings.html" aria-current="page">
+                <span class="nav-icon">⚙</span>
+                <span class="nav-label">Settings</span>
+            </a>
+
+        </nav>
+
+        <small>● PAPER ENVIRONMENT</small>
+
+    </aside>
+
+    <div class="main">
+
+        <header id="topbar"></header>
+
+        <main>
+
+            <div class="page-title">
+
+                <div>
+                    <small>TRADING BRAIN / SETTINGS</small>
+
+                    <h1>System controls</h1>
+
+                    <p>
+                        Monitor system configuration and control
+                        analysis and paper simulation activity.
+                    </p>
+                </div>
+
+                <b class="paper-tag">PAPER MODE</b>
+
+            </div>
+
+            <section class="notice">
+
+                <strong>PAPER MODE ONLY.</strong>
+
+                <p>
+                    These controls affect backend analysis and simulation
+                    state. They do not place, modify or close broker orders.
+                </p>
+
+            </section>
+
+            <div class="two-col">
+
+                <section class="panel">
+
+                    <h2>System controls</h2>
+
+                    <div id="state">
+                        Loading system state…
+                    </div>
+
+                    <label for="reason">
+                        Reason for pause or stop
+
+                        <textarea
+                            id="reason"
+                            rows="3"
+                            placeholder="Enter a reason..."
+                        ></textarea>
+                    </label>
+
+                    <div class="button-row">
+
+                        <button
+                            id="pause"
+                            class="btn warning"
+                            type="button"
+                        >
+                            Pause
+                        </button>
+
+                        <button
+                            id="resume"
+                            class="btn"
+                            type="button"
+                        >
+                            Resume
+                        </button>
+
+                        <button
+                            id="stop"
+                            class="btn danger"
+                            type="button"
+                        >
+                            Stop analysis
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <section class="panel">
+
+                    <h2>System configuration</h2>
+
+                    <div id="config">
+                        Loading configuration…
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <div id="toast-region" aria-live="polite"></div>
+
+</body>
+</html>

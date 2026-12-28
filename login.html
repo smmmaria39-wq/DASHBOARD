@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243b">
+
+    <title>Sign In | Trading Brain</title>
+
+    <link rel="icon" href="assets/images/logo.svg">
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <script type="module" src="assets/js/app.js"></script>
+</head>
+
+<body data-page="login">
+
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="login.html">
+            <img src="assets/images/logo.svg" alt="Trading Brain logo">
+            <span>TRADING BRAIN</span>
+        </a>
+
+       
+
+        <small>● PRIVATE DASHBOARD</small>
+
+    </aside>
+
+    <div class="main">
+
+        <main class="login-wrap">
+
+            <form id="login-form" class="login-card">
+
+                <img
+                    src="assets/images/logo.svg"
+                    alt="Trading Brain logo"
+                    width="48"
+                >
+
+                <h1>Trading Brain</h1>
+
+                <p>
+                    Sign in to access your private paper-trading dashboard.
+                </p>
+
+                <label for="username">
+                    Username
+
+                    <input
+                        id="username"
+                        name="username"
+                        type="text"
+                        autocomplete="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </label>
+
+                <label for="password">
+                    Password
+
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        autocomplete="current-password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </label>
+
+                <p
+                    id="login-error"
+                    class="error"
+                    role="alert"
+                    aria-live="assertive"
+                ></p>
+
+                <button class="btn" type="submit">
+                    Sign in
+                </button>
+
+                <small>PAPER MODE ONLY</small>
+
+            </form>
+
+        </main>
+
+    </div>
+
+    <div id="toast-region" aria-live="polite"></div>
+
+</body>
+</html>

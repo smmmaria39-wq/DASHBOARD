@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243b">
+
+    <title>Overview | Trading Brain</title>
+
+    <link rel="icon" href="assets/images/logo.svg">
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <script type="module" src="assets/js/app.js"></script>
+</head>
+
+<body data-page="overview">
+
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="index.html">
+            <img src="assets/images/logo.svg" alt="Trading Brain logo">
+            <span>TRADING BRAIN</span>
+        </a>
+
+        <nav id="navigation" aria-label="Main navigation">
+            <a class="nav-link active" href="index.html" aria-current="page">
+                <span class="nav-icon">⌂</span>
+                <span class="nav-label">Overview</span>
+            </a>
+
+            <a class="nav-link" href="candidates.html">
+                <span class="nav-icon">◈</span>
+                <span class="nav-label">Candidates</span>
+            </a>
+
+            <a class="nav-link" href="positions.html">
+                <span class="nav-icon">▤</span>
+                <span class="nav-label">Virtual Positions</span>
+            </a>
+
+            <a class="nav-link" href="analytics.html">
+                <span class="nav-icon">▥</span>
+                <span class="nav-label">Analytics</span>
+            </a>
+
+            <a class="nav-link" href="activity.html">
+                <span class="nav-icon">◷</span>
+                <span class="nav-label">Activity</span>
+            </a>
+
+            <a class="nav-link" href="settings.html">
+                <span class="nav-icon">⚙</span>
+                <span class="nav-label">Settings</span>
+            </a>
+        </nav>
+
+        <small>● PAPER ENVIRONMENT</small>
+
+    </aside>
+
+    <div class="main">
+
+        <header id="topbar"></header>
+
+        <main>
+
+            <div class="page-title">
+
+                <div>
+                    <small>TRADING BRAIN / OVERVIEW</small>
+
+                    <h1>Overview</h1>
+
+                    <p>
+                        Monitor backend health, connector status,
+                        analysis activity and paper simulation.
+                    </p>
+                </div>
+
+                <b class="paper-tag">PAPER MODE</b>
+
+            </div>
+
+            <section class="metric-grid" id="metrics">
+                Loading dashboard metrics…
+            </section>
+
+            <div class="two-col">
+
+                <section class="panel">
+
+                    <h2>System status</h2>
+
+                    <div id="system-status" class="status-list">
+                        Loading system status…
+                    </div>
+
+                </section>
+
+                <section class="panel">
+
+                    <h2>Virtual account</h2>
+
+                    <div id="account" class="account-grid">
+                        Loading virtual account…
+                    </div>
+
+                </section>
+
+            </div>
+
+            <section class="panel">
+
+                <h2>Recent activity</h2>
+
+                <div id="activity">
+                    Loading recent activity…
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div id="toast-region" aria-live="polite"></div>
+
+</body>
+</html>
