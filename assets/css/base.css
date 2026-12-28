@@ -1,0 +1,8 @@
+body{font:14px/1.55 Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}h1{font-size:29px;line-height:1.2}h2{font-size:16px;margin-bottom:14px}.muted,p{color:var(--muted)}.btn{border:0;border-radius:8px;background:var(--blue);color:white;padding:10px 15px;font-weight:700;font-size:12px}.btn.secondary{background:#eaf0f5;color:var(--navy)}.btn.warning{background:#fff1d2;color:#80580b}.btn.danger{background:#ffeded;color:#a52d35}.btn:disabled{opacity:.5}.paper-tag{background:#e8f6ef;color:#17764e;border-radius:20px;padding:6px 10px;font-size:10px;white-space:nowrap}.notice{background:#fff5df;border:1px solid #eed79c;color:#78550d;padding:13px;border-radius:10px;margin-bottom:18px;font-size:12px}.error{color:var(--red);font-size:12px;min-height:18px}
+html.auth-checking body {
+ visibility: hidden;
+}
+
+html.authenticated body {
+ visibility: visible;
+}
