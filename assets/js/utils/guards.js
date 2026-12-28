@@ -1,0 +1,1 @@
+export const pageName=()=>document.body.dataset.page||"";export function requireNode(selector){const n=document.querySelector(selector);if(!n)throw new Error(`Missing dashboard element: ${selector}`);return n;}
