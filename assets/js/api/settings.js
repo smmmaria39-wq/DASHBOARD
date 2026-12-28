@@ -1,0 +1,1 @@
+import {api} from "./client.js";export const settings=()=>api.get("/settings");export const pause=reason=>api.post("/controls/pause",{reason});export const resume=()=>api.post("/controls/resume");export const stop=reason=>api.post("/controls/stop",{reason});
