@@ -1,0 +1,2 @@
+import {node,clear,fmtDate} from "../utils/dom.js";
+export function renderEvents(host,items){clear(host);if(!items.length){host.append(node("p","No activity recorded.","empty"));return;}items.forEach(x=>{const row=node("div","","activity-row");row.append(node("strong",x.title||x.type||x.event||"System event"),node("small",x.message||x.description||x.reason||""),node("small",fmtDate(x.createdAt||x.timestamp)));host.append(row);});}

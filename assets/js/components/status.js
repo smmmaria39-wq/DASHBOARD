@@ -1,0 +1,1 @@
+import {node,clear,badge} from "../utils/dom.js";export function renderStatus(host,items){clear(host);items.forEach(([label,value])=>{const row=node("div","","status-row");row.append(node("span",label),badge(value??"unknown"));host.append(row);});}
