@@ -1,12 +1,24 @@
+
+// ===============================================
+// File: assets/js/api/client.js
+// Purpose: Central dashboard API client.
+//          Handles requests, session cookies,
+//          timeouts, response parsing and errors.
+// ===============================================
+
 import { CONFIG } from "../config.js";
 
+const API_BASE_URL = String(
+  CONFIG.API_BASE_URL || ""
+).replace(/\/+$/, "");
+
 const API_ROOT =
-  `${CONFIG.API_BASE_URL.replace(/\/+$/, "")}/api/${CONFIG.API_VERSION}`;
+  `${API_BASE_URL}/api/${CONFIG.API_VERSION}`;
 
 export class ApiError extends Error {
   constructor(message, status = 0, data = null, code = null) {
     super(message);
-    
+
     this.name = "ApiError";
     this.status = status;
     this.data = data;
@@ -15,11 +27,13 @@ export class ApiError extends Error {
 }
 
 function isAuthenticationEndpoint(path) {
+  const pathname = path.split("?")[0];
+
   return [
     "/auth/login",
     "/auth/logout",
     "/auth/me"
-  ].includes(path.split("?")[0]);
+  ].includes(pathname);
 }
 
 function redirectToLogin() {
@@ -27,7 +41,7 @@ function redirectToLogin() {
     .split("/")
     .pop()
     .toLowerCase();
-  
+
   if (currentPage !== "login.html") {
     window.location.replace("login.html");
   }
@@ -37,138 +51,175 @@ async function readResponse(response) {
   if (response.status === 204) {
     return null;
   }
-  
+
   const contentType =
     response.headers.get("content-type") || "";
-  
+
   if (contentType.includes("application/json")) {
-    return response.json().catch(() => null);
+    try {
+      return await response.json();
+    } catch {
+      return null;
+    }
   }
-  
-  const text = await response.text().catch(() => "");
-  
-  return text ? { message: text } : null;
+
+  const responseText = await response.text().catch(() => "");
+
+  if (!responseText) {
+    return null;
+  }
+
+  return {
+    message: responseText
+  };
+}
+
+function getErrorMessage(body, status) {
+  return (
+    body?.error?.message ||
+    body?.message ||
+    (
+      typeof body?.error === "string"
+        ? body.error
+        : null
+    ) ||
+    `Backend request failed with HTTP ${status}.`
+  );
+}
+
+function unwrapResponse(body) {
+  if (
+    body &&
+    typeof body === "object" &&
+    Object.prototype.hasOwnProperty.call(body, "data")
+  ) {
+    return body.data;
+  }
+
+  return body;
 }
 
 export async function request(path, options = {}) {
   if (
-    !CONFIG.API_BASE_URL ||
-    CONFIG.API_BASE_URL.includes("YOUR-RAILWAY-SERVICE")
+    !API_BASE_URL ||
+    API_BASE_URL.includes("YOUR-RAILWAY-SERVICE")
   ) {
-    throw new Error(
+    throw new ApiError(
       "The backend URL has not been configured in assets/js/config.js."
     );
   }
-  
-  const normalizedPath = path.startsWith("/") ?
-    path :
-    `/${path}`;
-  
+
+  if (
+    !/^https:\/\/[^/]+$/i.test(API_BASE_URL) &&
+    !/^http:\/\/localhost(:\d+)?$/i.test(API_BASE_URL)
+  ) {
+    throw new ApiError(
+      "The backend URL must be a valid HTTPS URL, or localhost during local development."
+    );
+  }
+
+  const normalizedPath = path.startsWith("/")
+    ? path
+    : `/${path}`;
+
   const controller = new AbortController();
-  
+
   const timeout = Number(CONFIG.TIMEOUT_MS) || 15000;
-  
+
   const timer = setTimeout(() => {
     controller.abort();
   }, timeout);
-  
+
   try {
     const response = await fetch(
       `${API_ROOT}${normalizedPath}`,
       {
         ...options,
-        
+
         credentials: "include",
-        
+
         cache: "no-store",
-        
+
         signal: controller.signal,
-        
+
         headers: {
           Accept: "application/json",
-          
-          ...(options.body ?
-            { "Content-Type": "application/json" } :
-            {}),
-          
+
+          ...(options.body
+            ? { "Content-Type": "application/json" }
+            : {}),
+
           ...(options.headers || {})
         }
       }
     );
-    
+
     const body = await readResponse(response);
-    
+
     if (!response.ok) {
-      const message =
-        body?.error?.message ||
-        body?.message ||
-        (typeof body?.error === "string" ? body.error : null) ||
-        `Backend request failed with HTTP ${response.status}.`;
-      
       const error = new ApiError(
-        message,
+        getErrorMessage(body, response.status),
         response.status,
         body,
         body?.error?.code || body?.code || null
       );
-      
+
       if (
         response.status === 401 &&
         !isAuthenticationEndpoint(normalizedPath)
       ) {
         redirectToLogin();
       }
-      
+
       throw error;
     }
-    
-    return body?.data ?? body;
-    
+
+    return unwrapResponse(body);
+
   } catch (error) {
-    
     if (error.name === "AbortError") {
-      throw new Error(
-        "The backend request timed out. Check the Railway service."
+      throw new ApiError(
+        `The request timed out after ${timeout}ms. Check whether the Railway backend is running.`
       );
     }
-    
+
     if (error instanceof ApiError) {
       throw error;
     }
-    
+
     if (error instanceof TypeError) {
-      throw new Error(
-        "Unable to connect to the backend. Check the Railway URL, service status and allowed CORS origin."
+      throw new ApiError(
+        "Could not connect to the backend. Check the Railway URL, backend availability, CORS configuration, and browser network connection."
       );
     }
-    
-    throw error;
-    
+
+    throw new ApiError(
+      error.message || "An unexpected API error occurred."
+    );
+
   } finally {
     clearTimeout(timer);
   }
 }
 
 export const api = Object.freeze({
-  
   get(path) {
     return request(path, {
       method: "GET"
     });
   },
-  
+
   post(path, body = {}) {
     return request(path, {
       method: "POST",
       body: JSON.stringify(body)
     });
   },
-  
+
   patch(path, body = {}) {
     return request(path, {
       method: "PATCH",
       body: JSON.stringify(body)
     });
   }
-  
 });
