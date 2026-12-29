@@ -4,60 +4,128 @@
 //          fields actually returned by the backend.
 // Existing HTML IDs and page hooks are preserved.
 // ===============================================
-
 import { analytics } from "../api/analytics.js";
+
 import { lineChart } from "../components/charts.js";
-import { $, node, clear, fmtMoney, fmtNum, toast, list } from "../utils/dom.js";
+
+import {
+    $,
+    node,
+    clear,
+    fmtMoney,
+    fmtNum,
+    toast,
+    list
+} from "../utils/dom.js";
 
 function normalize(data) {
     let result = data;
-    let depth = 0;
-    while (result && typeof result === "object" && !Array.isArray(result) && result.data && typeof result.data === "object" && depth < 3) {
-        result = result.data;
-        depth++;
+
+    for (let i = 0; i < 2; i++) {
+        if (
+            result &&
+            typeof result === "object" &&
+            result.data &&
+            !Array.isArray(result.data)
+        ) {
+            result = result.data;
+        } else {
+            break;
+        }
     }
+
     return result || {};
 }
 
 function renderMetrics(data) {
     const host = $("#metrics");
+
     if (!host) return;
+
     clear(host);
 
-    const summary = data.summary || {};
-    const aggregate = data.aggregate || {};
-    const source = Object.keys(summary).length ? summary : aggregate;
+    const summary = data.summary || data;
+
     const items = [
-        ["Completed simulations", source.totalTrades ?? source.completedTrades ?? source.closedPositions ?? 0],
-        ["Win rate", source.winRate == null ? "—" : `${fmtNum(source.winRate, 1)}%`],
-        ["Net simulated P&L", fmtMoney(source.netPnl ?? source.realizedPnl ?? source.totalPnl, source.currency || "USD")],
-        ["Max drawdown", source.maxDrawdownPercent == null ? "—" : `${fmtNum(source.maxDrawdownPercent, 2)}%`]
+        [
+            "Completed simulations",
+            fmtNum(
+                summary.totalTrades ??
+                summary.completedTrades ??
+                0,
+                0
+            )
+        ],
+        [
+            "Win rate",
+            summary.winRate == null
+                ? "—"
+                : `${fmtNum(summary.winRate, 1)}%`
+        ],
+        [
+            "Net simulated P&L",
+            fmtMoney(
+                summary.netPnl ?? summary.realizedPnl,
+                summary.currency || "USD"
+            )
+        ],
+        [
+            "Max drawdown",
+            summary.maxDrawdownPercent == null
+                ? "—"
+                : `${fmtNum(summary.maxDrawdownPercent, 2)}%`
+        ]
     ];
 
     items.forEach(([label, value]) => {
         const card = node("article", "", "metric");
-        card.append(node("span", label), node("strong", String(value)));
+
+        card.append(
+            node("span", label),
+            node("strong", value)
+        );
+
         host.append(card);
     });
 }
 
 function renderBreakdown(data) {
     const host = $("#breakdown");
+
     if (!host) return;
+
     clear(host);
 
-    const aggregate = data.aggregate || {};
-    const rows = list(data.bySymbol || data.symbolBreakdown || aggregate.bySymbol || aggregate.symbolBreakdown || []);
+    const rows = list(
+        data.bySymbol ||
+        data.symbolBreakdown ||
+        []
+    );
 
     if (!rows.length) {
-        host.append(node("p", "The current analytics API returns a performance summary and an optional period aggregate. An instrument breakdown will appear when the backend provides per-symbol aggregates.", "empty"));
+        host.append(
+            node(
+                "p",
+                "No instrument breakdown is available.",
+                "empty"
+            )
+        );
+
         return;
     }
 
     rows.forEach(item => {
         const row = node("div", "", "status-row");
-        const rate = item.winRate == null ? "—" : `${fmtNum(item.winRate, 1)}% win rate`;
-        row.append(node("span", item.symbol || item.key || "Unknown"), node("strong", rate));
+
+        const winRate = item.winRate == null
+            ? "—"
+            : `${fmtNum(item.winRate, 1)}% win rate`;
+
+        row.append(
+            node("span", item.symbol || "Unknown"),
+            node("strong", winRate)
+        );
+
         host.append(row);
     });
 }
@@ -66,32 +134,48 @@ export async function init() {
     const symbol = $("#symbol");
     const period = $("#period");
     const refresh = $("#refresh");
-    if (!symbol || !period || !refresh) throw new Error("Analytics page is missing its filters or refresh button.");
+
+    if (!symbol || !period || !refresh) {
+        throw new Error(
+            "Analytics page is missing its filters or refresh button."
+        );
+    }
 
     const load = async () => {
         refresh.disabled = true;
+
         try {
-            const key = symbol.value === "all" ? "ALL" : symbol.value;
-            const data = normalize(await analytics({ period: period.value, key }));
+            const query = [
+                `symbol=${encodeURIComponent(symbol.value)}`,
+                `period=${encodeURIComponent(period.value)}`
+            ].join("&");
+
+            const response = await analytics(`?${query}`);
+
+            const data = normalize(response);
+
             renderMetrics(data);
 
-            const aggregate = data.aggregate || {};
-            const series = data.equityCurve || data.series || aggregate.equityCurve || aggregate.series || [];
-            lineChart($("#chart"), list(series));
+            lineChart(
+                $("#chart"),
+                data.equityCurve ||
+                data.series ||
+                []
+            );
+
             renderBreakdown(data);
+
         } catch (error) {
-            console.error("Analytics request failed:", error);
-            const metrics = $("#metrics");
-            const breakdown = $("#breakdown");
-            if (metrics) {
-                clear(metrics);
-                metrics.append(node("p", error.message || "Unable to load analytics.", "empty"));
-            }
-            if (breakdown) {
-                clear(breakdown);
-                breakdown.append(node("p", "Analytics data could not be loaded.", "empty"));
-            }
-            toast(error.message || "Unable to load analytics.", "error");
+            console.error(
+                "Analytics request failed:",
+                error
+            );
+
+            toast(
+                error.message || "Unable to load analytics.",
+                "error"
+            );
+
         } finally {
             refresh.disabled = false;
         }
@@ -100,5 +184,6 @@ export async function init() {
     refresh.addEventListener("click", load);
     symbol.addEventListener("change", load);
     period.addEventListener("change", load);
+
     await load();
 }
